@@ -1,4 +1,4 @@
-# Setup
+# System Requirements
 OOPS-2D was designed to make installation as easy as possible. Nevertheless, there are a few system requirements:
 * CMake 3.0 or later
 * A modern C++11-compliant compiler.
