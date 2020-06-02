@@ -349,7 +349,13 @@ Finally, we have to shut down MPI, which is done with a simple call to the ```MP
 
 ## Wrapping Up
 
-Return to the ```OOPS-2D/build``` and compile again. The build system should automatically find ```WaveEquation``` and try to compile the code. If you're lucky and put everything in correctly, you should have a directory titled ```WaveEquation``` containing an executable named ```Wave```. Run it and make sure that it generates a whole mess of data files. These ```.csv``` data files can be plotted using a tool like Paraview or Python's Matplotlib module. Make sure that everything looks like what you expect.
+Return to the ```OOPS-2D/build``` and compile again. The build system should automatically find ```WaveEquation``` and try to compile the code. If you're lucky and put everything in correctly, you should have a directory titled ```WaveEquation``` containing an executable named ```Wave```. Run it (```mpirun -np <number of cores> Wave```) and make sure that it generates a whole mess of data files. These ```.csv``` data files can be plotted using a tool like Paraview or Python's Matplotlib module. Make sure that everything looks like what you expect.
+
+At this point, you're probably saying, "Wait a minute! That took _forever!_ You said this would be easy!"
+
+If all you wanted was a simple wave equation, you're probably right. This _was_ a lot of work. You could probably have solved the same problem in MATLAB or Python in a matter of minutes. But let's talk about what you _didn't_ have to do. You didn't have to write your own ODE integrator; you just used the built-in RK4 routine. You didn't have to worry about discretizing the ```Domain``` yourself; while not particularly difficult, it can be a common source of errors. You didn't have to worry about allocating or cleaning up any memory yourself. OOPS-2D did it all for you. Lastly, and perhaps most importantly, you didn't really have to do anything with MPI at all. You made a quick initialization call at the beginning and a cleanup call at the end, and that was it. OOPS did all the heavy lifting and split up the ```Grid``` objects appropriately, handled all the data transfer, and even collated the individual ```.csv``` files produced by every processor during ```dumpField``` into a single file.
+
+Now, let's talk about what you _can_ do with OOPS-2D and where it really shines. Later on, you'll learn how to add parameters to your code, which is a royal pain to do yourself but turned into a nearly trivial task by OOPS-2D. If you had to deal with a more complicated system of equations that involved separate unevolved constraint variables or utility quantities, you would just call ```addField``` in your ```ODE``` derivative's constructor for the extra fields. You could even 
 
 # Extensions and Exercises
 
