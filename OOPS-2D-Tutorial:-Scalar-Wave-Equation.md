@@ -139,14 +139,14 @@ void Wave::rhs(std::shared_ptr<FieldMap>& fieldMap){
   const Grid& grid = fieldMap->getGrid();
   unsigned int nx = grid.getSize()[0];
   unsigned int ny = grid.getSize()[1];
-  unsigned int dx = grid.getSpacing();
+  double dx = grid.getSpacing();
   unsigned int nb = domain->getGhostPoints();
 
   double **dudt = fieldMap->getSolverField("Evolution")->getCurrentRHS();
   double **u = fieldMap->getSolverField("Evolution")->getIntermediateData();
 
   unsigned int xstart = (domain->hasBoundary(LEFT)) ? nb + 1 : nb;
-  unsigned int xend = (domain->hasBoundary(RIGHT)) ? nx - nb + 1 : nx - nb;
+  unsigned int xend = (domain->hasBoundary(RIGHT)) ? nx - nb - 1 : nx - nb;
   unsigned int ystart = (domain->hasBoundary(DOWN)) ? nb + 1 : nb;
   unsigned int yend = (domain->hasBoundary(UP)) ? ny - nb - 1 : ny - nb;
 ```
