@@ -2,7 +2,7 @@ Any scientific code needs to be able to adjust parameters without recompiling. I
 
 Fortunately, OOPS-2D tries to be one of the more enlightened codes that makes adding parameters easy. Thanks to the ```genParams.py``` script, the hardest task is just writing a setup file. You can even set up your build procedure to run ```genParams.py``` whenever the code is compiled.
 
-_Note: readers familiar with parameters in OOPS only need to read the sections on setting up CMake and adjusting the ```main``` function. The process is otherwise identical._
+_Note: readers familiar with parameters in OOPS only need to read the sections on [setting up CMake](https://github.com/jfields7/OOPS-2D/wiki/OOPS-2D-Tutorial:-Adding-Parameters#setting-up-cmake-for-automatic-parameter-generation) and [adjusting the ```main``` function](https://github.com/jfields7/OOPS-2D/wiki/OOPS-2D-Tutorial:-Adding-Parameters#loading-parameters-in-oops-2d). The process is otherwise identical._
 
 # Parameter Setup Scripts
 OOPS-2D stores a list of all possible parameters, their acceptable values, and their defaults in a JSON setup script. A typical file looks something like the following:
