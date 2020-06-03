@@ -146,7 +146,7 @@ AString = A different string
 ```
 The section header ```[]``` corresponds to the name of a ```<name>Parameters``` object. You can declare as many sections as you would like in a single parameter file (thus making it possible to define multiple sets of parameters with a single file), but each section should only be declared once. Each parameter must be declared after a section header and has the format ```parameter = value```. Whitespace before or after ```parameter```, ```=```, and ```value``` is ignored. A parameter may be defined multiple times, with the last definition taking precedence over the others. Parameters should be a valid C++ name, but values may contain whitespace. Additionally, the ```#``` character declares the start of a line comment.
 
-Because the ```ParamReader``` class is completely agnostic of any parameters, non-existent sections and parameters are not a syntax error. They will be loaded into the ```ParamReader``` and simply ignored by any ```ParamParser``` class accessing them.
+Because the ```ParamReader``` class is completely agnostic of any parameters, non-existent sections and parameters are not syntax errors. They will be loaded into the ```ParamReader``` and simply ignored by any ```ParamParser``` class accessing them.
 
 # Extensions and Exercises
 Here are some exercises to make you more comfortable with parameters in OOPS-2D:
