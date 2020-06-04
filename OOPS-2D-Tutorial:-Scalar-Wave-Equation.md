@@ -139,7 +139,8 @@ void Wave::rhs(std::shared_ptr<FieldMap>& fieldMap){
   const Grid& grid = fieldMap->getGrid();
   unsigned int nx = grid.getSize()[0];
   unsigned int ny = grid.getSize()[1];
-  double dx = grid.getSpacing();
+  double dx = grid.getSpacing()[0];
+  double dy = grid.getSpacing()[1];
   unsigned int nb = domain->getGhostPoints();
 
   double **dudt = fieldMap->getSolverField("Evolution")->getCurrentRHS();
@@ -151,7 +152,7 @@ void Wave::rhs(std::shared_ptr<FieldMap>& fieldMap){
   unsigned int yend = (domain->hasBoundary(UP)) ? ny - nb - 1 : ny - nb;
 ```
 
-The first few lines here are just grabbing information we need from the local ```Grid``` and ```Domain``` objects. The ```nx``` and ```ny``` variables are the dimensions of the ```Grid```, and ```dx``` is the spacing between neighboring points. The ```nb``` variable is the number of ghost points. Ghost points in OOPS-2D serve two purposes: 1) they allow for data to be communicated between grids, and 2) they allow for fluid-style boundary conditions. The next couple of lines reference the ```"Evolution"``` field we created in our constructor. We grab the current right-hand side for our variables (or the right-hand side associated with the current ```Solver``` stage) and the "intermediate" data, the temporary data calculated based on the current stage.
+The first few lines here are just grabbing information we need from the local ```Grid``` and ```Domain``` objects. The ```nx``` and ```ny``` variables are the dimensions of the ```Grid```, and ```dx``` and ```dy``` are the spacing between neighboring points in x and y, respectively. The ```nb``` variable is the number of ghost points. Ghost points in OOPS-2D serve two purposes: 1) they allow for data to be communicated between grids, and 2) they allow for fluid-style boundary conditions. The next couple of lines reference the ```"Evolution"``` field we created in our constructor. We grab the current right-hand side for our variables (or the right-hand side associated with the current ```Solver``` stage) and the "intermediate" data, the temporary data calculated based on the current stage.
 
 The last four lines help us determine where the interior region of the ```Grid``` is. Because OOPS-2D, unlike OOPS, can only have one ```Grid``` per ```Domain``` per processor, boundary information is stored in ```Domain```, not ```Grid```. If we're on a physical boundary, we don't need to include the first physical point in our calculations; it will just be overwritten by the boundary conditions. However, if the edge of the grid is a processor boundary, that first physical point is actually an interior point.
 
@@ -174,9 +175,10 @@ This section of code simply clears out the right-hand side routine. While not st
     for(unsigned int i = xstart; i < xend; i++){
       unsigned int xy = grid.getIndex(i, j);
       dudt[U_PHI][xy] = u[U_PI][xy];
-      dudt[U_PI ][xy] = (u[U_PHI][grid.getIndex(i+1,j)] + u[U_PHI][grid.getIndex(i-1,j)] +
-                         u[U_PHI][grid.getIndex(i,j+1)] + u[U_PHI][grid.getIndex(i,j-1)] -
-                         4.0*u[U_PHI][xy])/(dx*dx);
+      dudt[U_PI ][xy] = (u[U_PHI][grid.getIndex(i+1,j)] - 2.0*u[U_PHI][xy] +
+                         u[U_PHI][grid.getIndex(i-1,j)])/(dx*dx) +
+                        (u[U_PHI][grid.getIndex(i,j+1)] - 2.0*u[U_PHI][xy] +
+                         u[U_PHI][grid.getIndex(i,j-1)])/(dy*dy);
     }
   }
 ```
@@ -212,8 +214,8 @@ The final piece is to apply boundary conditions. This is done as follows:
       unsigned int xy = grid.getIndex(i,nb);
       unsigned int x1y = grid.getIndex(i, nb + 1);
       unsigned int x2y = grid.getIndex(i, nb + 2);
-      dudt[U_PHI][xy] += (-3.0*u[U_PHI][xy] + 4.0*u[U_PHI][x1y] - u[U_PHI][x2y])/(2.0*dx);
-      dudt[U_PI ][xy] += (-3.0*u[U_PI ][xy] + 4.0*u[U_PI ][x1y] - u[U_PI ][x2y])/(2.0*dx);
+      dudt[U_PHI][xy] += (-3.0*u[U_PHI][xy] + 4.0*u[U_PHI][x1y] - u[U_PHI][x2y])/(2.0*dy);
+      dudt[U_PI ][xy] += (-3.0*u[U_PI ][xy] + 4.0*u[U_PI ][x1y] - u[U_PI ][x2y])/(2.0*dy);
     }
   }
   // Top side.
@@ -222,8 +224,8 @@ The final piece is to apply boundary conditions. This is done as follows:
       unsigned int xy = grid.getIndex(i,ny - nb - 1);
       unsigned int x1y = grid.getIndex(i, ny - nb - 2);
       unsigned int x2y = grid.getIndex(i, ny - nb - 3);
-      dudt[U_PHI][xy] += (-3.0*u[U_PHI][xy] + 4.0*u[U_PHI][x1y] - u[U_PHI][x2y])/(2.0*dx);
-      dudt[U_PI ][xy] += (-3.0*u[U_PI ][xy] + 4.0*u[U_PI ][x1y] - u[U_PI ][x2y])/(2.0*dx);
+      dudt[U_PHI][xy] += (-3.0*u[U_PHI][xy] + 4.0*u[U_PHI][x1y] - u[U_PHI][x2y])/(2.0*dy);
+      dudt[U_PI ][xy] += (-3.0*u[U_PI ][xy] + 4.0*u[U_PI ][x1y] - u[U_PI ][x2y])/(2.0*dy);
     }
   }
 }
@@ -275,6 +277,7 @@ The last piece of code is very straightforward. Create a file in ```OOPS-2D/Wave
 #include <rk4.h>
 #include <iostream>
 #include <cstdio>
+#include <cmath>
 
 int main(int argc, char *argv[]){
   MPICommunicator *comm = MPICommunicator::getInstance();
@@ -310,7 +313,8 @@ int main(int argc, char *argv[]){
   
   double ti = 0.0;
   double tf = 2.0;
-  double dt = domain.getCFL()*domain.getGrid()->getSpacing();
+  auto dx = domain.getGrid()->getSpacing();
+  double dt = domain.getCFL()*fmin(dx[0], dx[1]);
   unsigned int M = (tf - ti)/dt;
 
   ode.dumpField("Evolution", "phi00000.csv", 0, 0);
