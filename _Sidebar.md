@@ -23,3 +23,4 @@ Tutorials
   * [Some Beginner Tips](https://github.com/jfields7/OOPS-2D/wiki/OOPS-2D-Tutorial:-Polar-Coordinates#conventions)
 
 Documentation
+* [```Domain``` Class](https://github.com/jfields7/OOPS-2D/wiki/Domain-Class)
