@@ -106,6 +106,8 @@ Following this, we need to set up ```main.cpp``` inside ```WaveEquation/src/```,
 // Constructor
 Wave::Wave(Domain* d, Solver* s) : ODE(2, d, s){
   addField("Evolution", nEqs, true, true);
+  setVariableName("Evolution",U_PHI,"U_PHI");
+  setVariableName("Evolution",U_PI,"U_PI");
 
   reallocateData();
 }
@@ -131,6 +133,10 @@ The next line makes a call to ```addField```:
 The ```addField``` function creates a new set of variables for the ```ODE``` object. The first parameter, ```name```, assigns a unique name to these variables so they can be accessed via ```FieldMap```. The second parameter, ```nEqs```, defines how many equations this particular set of fields has. The third parameter, ```isEvolved```, is a boolean value that tells ```ODE``` whether or not this particular field needs to be evolved or not. This can be useful for defining utility fields (such as constraint equations) which shouldn't be evolved by the ```Solver``` object and will be handled manually by the user. The final parameter, ```isComm```, tells ```ODE``` whether or not this field needs to be communicated between different processors. Again, this adds flexibility for fields whose values may not be independent of a field which is communicated.
 
 In our particular case, we call our field ```"Evolution"```, state that it has two variables, and that it will be evolved by the ```Solver``` object attached to ```ODE``` and communicated across processors.
+
+The next two lines assign output names to the variables. This is not strictly necessary, but it makes the output prettier.
+
+Finally, we call ```reallocateData()```. This allocates all the memory for all the variable fields we just created.
 
 Next, we need to write ```rhs```. This particular function has a lot of pieces, so we'll take it one step at a time.
 
@@ -310,6 +316,8 @@ int main(int argc, char *argv[]){
   RK4 rk4 = RK4();
   Wave ode = Wave(&domain, &rk4);
   ode.initData();
+  ode.setVariableOutput("Evolution",0,true);
+  ode.setVariableOutput("Evolution",1,true);
   
   double ti = 0.0;
   double tf = 2.0;
@@ -317,14 +325,14 @@ int main(int argc, char *argv[]){
   double dt = domain.getCFL()*fmin(dx[0], dx[1]);
   unsigned int M = (tf - ti)/dt;
 
-  ode.dumpField("Evolution", "phi00000.csv", 0, 0);
+  ode.outputVTK("phi00000", 0);
   for(unsigned int i = 0; i < M; i++){
     double t = (i + 1)*dt;
     ode.evolveStep(dt);
 
     char buffer[12];
-    sprintf(buffer, "phi%05d.csv", i+1);
-    ode.dumpField("Evolution", buffer, t, 0);
+    sprintf(buffer, "phi%05d", i+1);
+    ode.outputVTK(buffer, t);
   }
   
   result = comm->cleanup();
@@ -341,13 +349,13 @@ After that, we set up the ```Domain``` and its associated ```Grid``` object. Thi
 
 We next set how many points our ```Grid``` should have and call ```buildMesh(unsigned int shp[2])```. Adding a ```Grid``` in OOPS is a fairly simple operation; the Domain just checks for overlaps and boundary issues, then stores it in a sorted set. In OOPS-2D, however, this is a more delicate operation. Each processor calculates its position on the ```Domain```, then uses the supplied parameters to determine the boundaries and number of points for its ```Grid``` object.
 
-After this is done, we can (finally) set up our ```Wave``` ODE. We create an ```RK4``` solver object, pass it and our ```Domain``` into the constructor for ```Wave```, and apply the initial data.
+After this is done, we can (finally) set up our ```Wave``` ODE. We create an ```RK4``` solver object, pass it and our ```Domain``` into the constructor for ```Wave```, and apply the initial data. Additionally, we call ```setVariableOutput``` to indicate that we want the code to make output for ```U_PHI``` and ```U_PI```.
 
-The next piece of the code is the evolution loop. We figure out our time step, the total number of steps, and then run ```evolveStep``` inside a loop over all time. The ```dumpField``` method allows us to select a particular field (```"Evolution"```, in this case) and save a particular variable from that field. The output data is in a ```.csv``` format, with one file per frame and the columns being (time, x-coordinate, y-coordinate, value). The prototype for this function is
+The next piece of the code is the evolution loop. We figure out our time step, the total number of steps, and then run ```evolveStep``` inside a loop over all time. The ```outputVTK``` method produces ```.vts``` and ```.pvts``` (if we're running in parallel) files containing the data, which can be loaded into a visualization program like ParaView or VisIt. The prototype for this function is
 
-```dumpField(std::string field, char *name, double time, unsigned int var)```,
+```void ODE::outputVTK(char *name, double time)```,
 
-where ```field``` is the name of the field stored in the ```ODE``` object's ```FieldMap``` object, ```name``` is the filename, ```time``` is the current time, and ```var``` is the index of the variable inside ```field``` that should be output.
+where ```name``` is the base filename (don't include the extension), and ```time``` is the current evolution time for this file.
 
 Finally, we have to shut down MPI, which is done with a simple call to the ```MPICommunicator``` object's ```cleanup``` function.
 
