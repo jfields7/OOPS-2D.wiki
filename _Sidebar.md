@@ -27,5 +27,6 @@ Documentation
 * [```Grid``` Class](https://github.com/jfields7/OOPS-2D/wiki/Grid-Class)
 * [```Solver``` Class](https://github.com/jfields7/OOPS-2D/wiki/Solver-Class)
 * [```ODE``` Class](https://github.com/jfields7/OOPS-2D/wiki/ODE-Class)
+* [```ODEData``` Class](https://github.com/jfields7/OOPS-2D/wiki/ODEData-Class)
 
 [Questions and Answers](https://github.com/jfields7/OOPS-2D/wiki/Questions-and-Answers)
