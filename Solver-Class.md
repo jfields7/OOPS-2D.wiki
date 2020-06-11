@@ -17,6 +17,7 @@
 | Class | Description |
 | ----- | ----------- |
 | ```RK4``` | An implementation of the classic 4th-order Runge-Kutta integrator. |
+| ```RKCK``` | An implementation of the Cash-Karp 4th/5th-order adaptive Runge-Kutta integrator. It has additional functions, ```double getRecommendedStepSize()```, ```double getErrorTolerance()```, and ```void setErrorTolerance(double)``` to facilitate adaptivity. |
 
 # Implementation Details
 All derivative classes must implement ```setStageTime```, ```calcStage```, and ```combineStages```. For precise examples of how this works, look at the source code for the ```RK4``` class (```include/rk4.h``` and ```src/rk4.cpp```).
