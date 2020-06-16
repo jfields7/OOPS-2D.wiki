@@ -29,5 +29,6 @@ Documentation
 * [```ODE``` Class](https://github.com/jfields7/OOPS-2D/wiki/ODE-Class)
 * [```ODEData``` Class](https://github.com/jfields7/OOPS-2D/wiki/ODEData-Class)
 * [```FieldMap``` Class](https://github.com/jfields7/OOPS-2D/wiki/FieldMap-Class)
+* [```MPICommunicator``` Class](https://github.com/jfields7/OOPS-2D/wiki/MPICommunicator-Class)
 
 [Questions and Answers](https://github.com/jfields7/OOPS-2D/wiki/Questions-and-Answers)
