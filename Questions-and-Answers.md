@@ -6,7 +6,7 @@
       * Increase your problem size. This doesn't decrease the overhead, but it does decrease the overhead relative to the problem size. Doubling the grid resolution in x and y, for example, will quadruple the number of points, but it will only double the amount of communication needed.
       * Don't use more ghost points than your problem needs.
       * Reduce the number of fields that are exchanged. Under most circumstances, a field which can be calculated from another field should not be exchanged.
-      * Use VTK output, not CSV dumps.
+      * Use VTK output, not CSV dumps. This is generally good practice, anyway.
 
 # Other Questions
 1. Why do you use smart pointers like ```std::shared_ptr``` in some places? Don't they slow down the code?
