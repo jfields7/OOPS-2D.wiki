@@ -3,6 +3,7 @@
 [Setting up OOPS-2D](https://github.com/jfields7/OOPS-2D/wiki/Setting-Up-OOPS-2D)
 * [System Requirements](https://github.com/jfields7/OOPS-2D/wiki/Setting-Up-OOPS-2D#system-requirements)
 * [Compiling](https://github.com/jfields7/OOPS-2D/wiki/Setting-Up-OOPS-2D#compiling)
+* [Compiling Options](https://github.com/jfields7/OOPS-2D/wiki/Setting-Up-OOPS-2D#compiling-options)
 
 Tutorials
 * [Scalar Wave Equation](https://github.com/jfields7/OOPS-2D/wiki/OOPS-2D-Tutorial:-Scalar-Wave-Equation)
