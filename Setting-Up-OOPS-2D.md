@@ -8,6 +8,7 @@ OOPS-2D was designed to make installation as easy as possible. Nevertheless, the
 Because OOPS-2D has so few external dependencies, it should theoretically be able to run on any modern version of Windows, Linux, or MacOS. Instructions are provided for a generic command line installation via Make, though the use of CMake should make it possible to generate build files for other systems, too.
 
 # Compiling
+## Unix Systems
 Because of CMake, compilation is relatively straightforward. On a Bash terminal using Unix Makefiles, it might look something like the following:
 
     cd <OOPS directory>
@@ -15,6 +16,12 @@ Because of CMake, compilation is relatively straightforward. On a Bash terminal 
     ccmake ../
 
 From here, you simply follow the instructions in the CMake terminal, then run ```make``` when you're done. The default options should be sufficient for getting started.
+
+## Windows with Visual Studio 2019
+Make sure that you have [MS-MPI](https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi) and Python 3.0 or later installed and that your version of Visual Studio is configured to use CMake. This is the default option as long as you enabled "Desktop development with C++" or "Linux Development with C++" options during installation. After that, compiling OOPS-2D is relatively simple.
+1. Open Visual Studio. In the splash window, select "Clone or check out code." Enter the OOPS-2D repository URL in "Repository location" and click on "Clone."
+2. Visual Studio should automatically detect ```CMakeLists.txt``` and generate a debug CMake build configuration labeled ```x86-Debug```. The default options should be sufficient for testing purposes, but you can open the CMake Settings wizard to modify and add new configurations by opening ```CMakeSettings.json```. 
+3. Compile the code by clicking on "Build > Build All" or hitting F7.
 
 # Compiling Options
 Although the default options are good for getting started, they by no means are the optimal settings for production code. The descriptions provided in the CMake GUI are rather brief, so this section provides a more thorough explanation of the (non-advanced) compilation options available in OOPS-2D.
