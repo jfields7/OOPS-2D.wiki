@@ -8,7 +8,7 @@ OOPS-2D was designed to make installation as easy as possible. Nevertheless, the
 Because OOPS-2D has so few external dependencies, it should theoretically be able to run on any modern version of Windows, Linux, or MacOS. Instructions are provided for a generic command line installation via Make, though the use of CMake should make it possible to generate build files for other systems, too.
 
 # Compiling
-## Unix Systems
+## Unix and Unix-like Systems
 Because of CMake, compilation is relatively straightforward. On a Bash terminal using Unix Makefiles, it might look something like the following:
 
     cd <OOPS directory>
