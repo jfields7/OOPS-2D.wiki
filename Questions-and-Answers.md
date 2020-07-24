@@ -7,6 +7,8 @@
       * Don't use more ghost points than your problem needs.
       * Reduce the number of fields that are exchanged. Under most circumstances, a field which can be calculated from another field should not be exchanged.
       * Use VTK output, not CSV dumps. This is generally good practice, anyway.
+3. My code is running slower than \<insert random code name here\>!
+   * While object-oriented programming makes OOPS-2D easy to use, it does, admittedly, slow it down quite a bit because abstraction creates overhead. Independent tests using a well-optimized fluid code in OOPS-2D and a similar but less-optimized procedural fluid code written in C demonstrated similar performance, with a slight edge going to the C code. This is one of unfortunate compromises required to make OOPS-2D easy to use. Suggestions for performance improvements are welcome so long as they don't sacrifice ease of use.
 
 # Other Questions
 1. Why do you use smart pointers like ```std::shared_ptr``` in some places? Don't they slow down the code?
