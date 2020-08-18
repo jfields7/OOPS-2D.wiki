@@ -1,4 +1,4 @@
-The two-dimensional Object-Oriented PDE Solver (OOPS-2D) is an extension of the [OOPS](https://github.com/jfields7/OOPS) project. OOPS is an easy, flexible framework for writing and solving partial differential equations.
+The two-dimensional Object-Oriented PDE Solver (OOPS-2D) is an extension of the [OOPS](https://github.com/jfields7/OOPS) project. OOPS is an easy, flexible framework for writing and solving partial differential equations. It was originally conceived as a tool for rapid prototyping and helping teach the fundamentals of scientific computing. It has since grown, however, and gradually aims to become a full-featured software library for solving hyperbolic differential equations.
 
 ## Why should I use OOPS-2D?
 * It's easy. The simple, object-oriented framework makes solving a PDE just a matter of defining a right-hand side, some initial conditions, and some boundary conditions. This makes OOPS especially well-suited for educational purposes and quick prototypes. Some larger, more complex projects may also benefit from the extra organization provided by the OOP design.
