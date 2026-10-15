@@ -42,23 +42,23 @@ This file contains the information CMake needs to build our new project. The ```
 ## The Scalar Wave Equation
 Before we start writing actual code, let's talk about the problem we're solving. Because it's easy, we'll start with a simple wave equation on a two-dimensional sheet with outflow/advection boundaries. In two dimensions, the scalar wave equation takes the form
 
-![\partial^2_t \phi - \nabla^2 \phi = 0](https://render.githubusercontent.com/render/math?math=%5Cpartial%5E2_t%20%5Cphi%20-%20%5Cnabla%5E2%20%5Cphi%20%3D%200).
+$$\partial^2_t \phi - \nabla^2 \phi = 0$$
 
-In order for OOPS-2D to solve this equation, we need to reduce the order of the time derivative. So, we introduce a new variable, ![\pi](https://render.githubusercontent.com/render/math?math=%5Cpi), which we define as 
+In order for OOPS-2D to solve this equation, we need to reduce the order of the time derivative. So, we introduce a new variable, $\pi$, which we define as 
 
-![\partial_t \phi = \pi](https://render.githubusercontent.com/render/math?math=%5Cpartial_t%20%5Cphi%20%3D%20%5Cpi).
+$$\partial_t \phi = \pi$$
 
 Therefore, we now have a system of two first-order PDEs rather than a single second-order PDE:
 
-![\partial_t \phi = \pi](https://render.githubusercontent.com/render/math?math=%5Cpartial_t%20%5Cphi%20%3D%20%5Cpi),
+$$\partial_t \phi = \pi,$$
 
-![\partial_t \pi = \nabla^2 \phi](https://render.githubusercontent.com/render/math?math=%5Cpartial_t%20%5Cpi%20%3D%20%5Cnabla%5E2%20%5Cphi).
+$$\partial_t \pi = \nabla^2 \phi.$$
 
 We can now introduce our boundary conditions:
 
-![\partial_t \phi = \pm \partial_x \phi](https://render.githubusercontent.com/render/math?math=%5Cpartial_t%20%5Cphi%20%3D%20%5Cpm%20%5Cpartial_x%20%5Cphi),
+$$\partial_t \phi = \pm \partial_x \phi,$$
 
-![\partial_t \pi = \pm \partial_x \pi](https://render.githubusercontent.com/render/math?math=%5Cpartial_t%20%5Cpi%20%3D%20%5Cpm%20%5Cpartial_x%20%5Cpi)
+$$\partial_t \pi = \pm \partial_x \pi,$$
 
 where the sign of the right-hand side depends on the boundary itself (positive for left, negative for right). The boundaries also apply to the y-direction, simply substituting y for x, down for left, and up for right. This guarantees that any data that hits the edge of the grid will simply propagate off.
 
